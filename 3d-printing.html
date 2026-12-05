@@ -313,5 +313,13 @@
   </div>
 </footer>
 
+<script>
+  // After the quote form is sent, Tally (inside the iframe) posts "Tally.FormSubmitted" to this page.
+  // Send the visitor to the thank-you page instead of leaving them looking at an empty form box.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://tally.so" || typeof e.data !== "string") return;
+    if (e.data.indexOf("Tally.FormSubmitted") !== -1) window.location.assign("/3d-printing-thanks.html");
+  });
+</script>
 </body>
 </html>
