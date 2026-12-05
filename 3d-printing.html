@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon-fiber nylon 3D printing in San Jose | WAPOW Labs</title>
+<meta name="description" content="Carbon-fiber nylon, PLA and PETG parts printed in San Jose. Next-day in the Bay Area, shipping across the US. Send your file for a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=B612:wght@400;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "WAPOW Labs 3D Printing",
+  "url": "https://wapowlabs.com/3d-printing.html",
+  "email": "3dprints@wapowlabs.com",
+  "description": "Carbon-fiber nylon, PLA and PETG 3D printing. Next-day in the Bay Area, shipping across the US.",
+  "address": { "@type": "PostalAddress", "addressLocality": "San Jose", "addressRegion": "CA", "addressCountry": "US" },
+  "areaServed": ["San Francisco Bay Area", "United States"]
+}
+</script>
+<style>
+  /* Site look: option C with dots (Ty 10/25-10/26). Tokens: brand_dept_charter.md.
+     Red (--mark) is for marks and the main button only, never body text. */
+  :root {
+    --ground:  #151918;
+    --surface: #1f2322;
+    --line:    #3a3f3e;
+    --ink:     #ffffff;
+    --muted:   #acaaa4;
+    --mark:    #ff5a3c;
+    --display: "Archivo Narrow", "Arial Narrow", "Segoe UI", sans-serif;
+    --body:    "B612", "Segoe UI", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--ground); color: var(--ink); font-family: var(--body); line-height: 1.6; font-size: 16px; overflow-x: clip; }
+  a { color: var(--ink); text-decoration-color: var(--mark); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .label { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .top .wordmark { width: 150px; height: auto; display: block; overflow: visible; }
+  .top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .top nav a { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+  @media (max-width: 640px) { .top { flex-direction: column; align-items: flex-start; } .top nav { gap: 8px 16px; } }
+
+  /* hero: halftone dots behind the headline (7 % white, 12 px) */
+  .hero { padding: 40px 0 38px; position: relative; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0 -24px; z-index: -1;
+                  background-image: radial-gradient(rgba(255,255,255,.07) 26%, transparent 28%); background-size: 12px 12px; }
+  .hero h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase;
+             font-size: clamp(34px, 6.4vw, 68px); line-height: 1; margin-top: 14px; max-width: 14ch; text-wrap: balance; }
+  .hero p.lede { max-width: 58ch; margin-top: 18px; font-size: 17.5px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase;
+         text-decoration: none; color: var(--ink); border: 2px solid var(--ink); padding: 11px 18px; background: none; cursor: pointer; }
+  .btn.primary { background: var(--mark); border-color: var(--mark); color: #151918; }
+  .btn:hover { background: rgba(255,255,255,.08); } .btn.primary:hover { background: #ff7259; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin-top: 30px; border: 1px solid var(--line); background: var(--surface); }
+  .facts div { padding: 14px 18px; border-right: 1px solid var(--line); }
+  .facts div:last-child { border-right: 0; }
+  .facts b { display: block; font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; line-height: 1.2; }
+  .facts span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) { .facts div { border-right: 0; border-bottom: 1px solid var(--line); } .facts div:last-child { border-bottom: 0; } }
+
+  .section { padding: 54px 0 0; }
+  .section h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(24px, 3vw, 32px);
+                border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .section p.intro { color: var(--muted); max-width: 64ch; margin-top: 14px; }
+
+  /* gallery */
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+  .gal figure { background: var(--surface); border: 1px solid var(--line); }
+  .gal img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .gal figcaption { padding: 8px 12px; font-size: 13.5px; color: var(--muted); }
+
+  /* faint 5 % dot field behind the card sections, cards stay solid */
+  .field { position: relative; isolation: isolate; padding-bottom: 54px; }
+  .field::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
+                   background-image: radial-gradient(rgba(255,255,255,.05) 26%, transparent 28%); background-size: 12px 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; border-left: 1px solid var(--line); border-top: 1px solid var(--line); margin-top: 18px; }
+  .card { background: var(--surface); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 22px 24px; }
+  .card h3 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; margin-bottom: 8px; text-wrap: balance; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card p + p { margin-top: 8px; }
+  .card strong { color: var(--ink); }
+  .tag { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase;
+         border: 1px solid var(--line); padding: 2px 8px; margin-bottom: 10px; }
+  .tag.spec { border-color: var(--mark); }
+  .tiers { margin-top: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .tiers div { display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .tiers div:last-child { border-bottom: 0; }
+  .tiers dt { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; }
+  .tiers dd { color: var(--muted); font-size: 15px; align-self: center; }
+  @media (max-width: 560px) { .tiers div { grid-template-columns: 1fr; } }
+  ul.plain { list-style: none; display: grid; gap: 8px; margin-top: 14px; max-width: 70ch; }
+  ul.plain li { color: var(--muted); padding-left: 22px; position: relative; }
+  ul.plain li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 9px; height: 9px; border: 1.5px solid var(--mark); }
+  ul.plain strong { color: var(--ink); }
+
+  /* quote form */
+  .quote { background: var(--surface); border: 1px solid var(--line); padding: 24px; margin-top: 18px; }
+  .quote form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .quote .full { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .quote form { grid-template-columns: 1fr; } }
+  .quote label { display: block; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  .quote label small { color: var(--muted); font-weight: 500; text-transform: none; letter-spacing: 0; font-family: var(--body); font-size: 13px; }
+  .quote input, .quote select, .quote textarea { width: 100%; background: var(--ground); color: var(--ink); border: 1px solid var(--line);
+         padding: 10px 12px; font: inherit; font-size: 15px; border-radius: 0; }
+  .quote textarea { min-height: 96px; resize: vertical; }
+  .quote .drop { border: 1px dashed var(--muted); padding: 18px; text-align: center; color: var(--muted); background: var(--ground); font-size: 15px; }
+  .mock-note { border: 2px dashed var(--mark); padding: 12px 16px; margin-bottom: 20px; font-size: 14.5px; }
+  .mock-note b { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; }
+  .quote-live { padding: 0; }
+  .quote-frame { width: 100%; height: 1200px; border: 0; display: block; }
+  @media (max-width: 640px) { .quote-frame { height: 1330px; } }
+  .fallback { margin-top: 16px; color: var(--muted); font-size: 15px; }
+
+  footer { margin-top: 64px; background: #1f2322; padding: 30px 0 48px; color: var(--muted); font-size: 13.5px; }
+  footer .fl { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 14px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <a href="/" aria-label="WAPOW Labs home">
+  <svg class="wordmark" viewBox="0 0 420 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WAPOW">
+    <g fill="#ffffff">
+      <rect x="10" y="10" width="10" height="10"/><rect x="70" y="10" width="10" height="10"/>
+      <rect x="10" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/>
+      <rect x="10" y="30" width="10" height="10"/><rect x="70" y="30" width="10" height="10"/>
+      <rect x="10" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/>
+      <rect x="10" y="50" width="10" height="10"/><rect x="40" y="50" width="10" height="10"/><rect x="70" y="50" width="10" height="10"/>
+      <rect x="10" y="60" width="10" height="10"/><rect x="30" y="60" width="10" height="10"/><rect x="50" y="60" width="10" height="10"/><rect x="70" y="60" width="10" height="10"/>
+      <rect x="20" y="70" width="10" height="10"/><rect x="60" y="70" width="10" height="10"/>
+      <rect x="120" y="10" width="20" height="10"/><rect x="110" y="20" width="40" height="10"/>
+      <rect x="100" y="30" width="10" height="10"/><rect x="150" y="30" width="10" height="10"/>
+      <rect x="100" y="40" width="10" height="10"/><rect x="150" y="40" width="10" height="10"/>
+      <rect x="100" y="50" width="60" height="10"/>
+      <rect x="100" y="60" width="10" height="10"/><rect x="150" y="60" width="10" height="10"/>
+      <rect x="100" y="70" width="10" height="10"/><rect x="150" y="70" width="10" height="10"/>
+      <rect x="180" y="10" width="50" height="10"/>
+      <rect x="180" y="20" width="10" height="10"/><rect x="230" y="20" width="10" height="10"/>
+      <rect x="180" y="30" width="10" height="10"/><rect x="230" y="30" width="10" height="10"/>
+      <rect x="180" y="40" width="50" height="10"/>
+      <rect x="180" y="50" width="10" height="10"/><rect x="180" y="60" width="10" height="10"/><rect x="180" y="70" width="10" height="10"/>
+      <rect x="270" y="10" width="40" height="10"/>
+      <rect x="260" y="20" width="10" height="10"/><rect x="310" y="20" width="10" height="10"/>
+      <rect x="260" y="30" width="10" height="10"/><rect x="310" y="30" width="10" height="10"/>
+      <rect x="260" y="40" width="10" height="10"/><rect x="310" y="40" width="10" height="10"/>
+      <rect x="260" y="50" width="10" height="10"/><rect x="310" y="50" width="10" height="10"/>
+      <rect x="260" y="60" width="10" height="10"/><rect x="310" y="60" width="10" height="10"/>
+      <rect x="270" y="70" width="40" height="10"/>
+      <rect x="340" y="10" width="10" height="10"/><rect x="400" y="10" width="10" height="10"/>
+      <rect x="340" y="20" width="10" height="10"/><rect x="400" y="20" width="10" height="10"/>
+      <rect x="340" y="30" width="10" height="10"/><rect x="400" y="30" width="10" height="10"/>
+      <rect x="340" y="40" width="10" height="10"/><rect x="370" y="40" width="10" height="10"/><rect x="400" y="40" width="10" height="10"/>
+      <rect x="340" y="50" width="10" height="10"/><rect x="370" y="50" width="10" height="10"/><rect x="400" y="50" width="10" height="10"/>
+      <rect x="340" y="60" width="10" height="10"/><rect x="360" y="60" width="10" height="10"/><rect x="380" y="60" width="10" height="10"/><rect x="400" y="60" width="10" height="10"/>
+      <rect x="350" y="70" width="10" height="10"/><rect x="390" y="70" width="10" height="10"/>
+    </g>
+    <!-- ™ (US serial 50131306, filed 9/27/2026 — ™ only; ® is illegal until
+         it registers). Same pixel language at 40% scale: 4-unit pixels,
+         top-aligned to the caps, hanging past the 420 edge so WAPOW stays
+         centered — hence overflow:visible on .wordmark. -->
+    <g fill="#ffffff">
+      <rect x="416" y="10" width="12" height="4"/><rect x="420" y="14" width="4" height="16"/>
+      <rect x="432" y="10" width="4" height="20"/><rect x="448" y="10" width="4" height="20"/>
+      <rect x="436" y="14" width="4" height="4"/><rect x="444" y="14" width="4" height="4"/>
+      <rect x="440" y="18" width="4" height="4"/>
+    </g>
+  </svg>
+    </a>
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/parts.html">Parts list</a>
+      <a href="/3d-printing.html" aria-current="page">3D printing</a>
+      <a href="/#build-log">Build Log</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="label">WAPOW Labs 3D printing · San Jose, California</div>
+    <h1>Carbon-fiber nylon parts, next-day in the Bay Area.</h1>
+    <p class="lede">Send a file, get a quote, get a part. We print carbon-fiber nylon for parts that have to
+      take heat and load, plus PLA and PETG for everything else. Local pickup in San Jose, or shipped anywhere in the US.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#quote">Get a quote</a>
+      <a class="btn" href="#materials">Materials</a>
+    </div>
+    <div class="facts">
+      <div><b>Carbon-fiber nylon</b><span>PA612-CF15, our specialty</span></div>
+      <div><b>Next-day</b><span>available in the Bay Area</span></div>
+      <div><b>$35 minimum</b><span>quoted per job</span></div>
+      <div><b>US shipping</b><span>or pickup in San Jose</span></div>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="h-work">
+    <h2 id="h-work">Recent parts</h2>
+    <div class="gal">
+      <figure><img src="img/print/part-01.jpg" width="1000" height="750" alt="Carbon-fiber nylon part with a handle and a row of slots."><figcaption>Carbon-fiber nylon</figcaption></figure>
+      <figure><img src="img/print/part-02.jpg" width="1000" height="750" loading="lazy" alt="Black carbon-fiber nylon mounting bracket with a cross brace and two bolt holes."><figcaption>Mounting bracket, carbon-fiber nylon</figcaption></figure>
+      <figure><img src="img/print/part-03.jpg" width="1000" height="750" loading="lazy" alt="Black carbon-fiber nylon belt clip with a curved hook."><figcaption>Belt clip, carbon-fiber nylon</figcaption></figure>
+      <figure><img src="img/print/part-04.jpg" width="1000" height="750" loading="lazy" alt="Black carbon-fiber nylon defrost vent: a round duct ending in an angled rectangular outlet."><figcaption>Defrost vent, carbon-fiber nylon</figcaption></figure>
+      <figure><img src="img/print/part-05.jpg" width="1000" height="750" loading="lazy" alt="Black carbon-fiber nylon vent flange with a square braced top on a round collar."><figcaption>Vent flange, carbon-fiber nylon</figcaption></figure>
+      <figure><img src="img/print/part-06.jpg" width="1000" height="750" loading="lazy" alt="Blue PETG two-saddle tube clamp with a threaded hole in the middle."><figcaption>Tube clamp, PETG</figcaption></figure>
+      <figure><img src="img/print/part-07.jpg" width="1000" height="750" loading="lazy" alt="Translucent blue PLA two-saddle tube clamp."><figcaption>Tube clamp, PLA</figcaption></figure>
+      <figure><img src="img/print/part-08.jpg" width="1000" height="750" loading="lazy" alt="Thin white PLA grid, four squares by four."><figcaption>Grid, PLA</figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<main class="wrap">
+  <div class="field">
+    <section class="section" id="materials" aria-labelledby="h-mat">
+      <h2 id="h-mat">Materials</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag spec">Specialty</span>
+          <h3>Carbon-fiber nylon (PA612-CF15)</h3>
+          <p>Fiberon PA612-CF15: nylon 612 with 15% chopped carbon fiber. <strong>Strong, stiff and heat-resistant</strong>,
+            for brackets, ducts, clips and under-hood or in-cabin parts that PLA and PETG can't handle.</p>
+          <p>Matte black finish. Carbon fiber is abrasive, so we print it through a hardened tool-steel nozzle.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Everyday</span>
+          <h3>PETG</h3>
+          <p>Tougher and more heat-tolerant than PLA, with a little flex. A good pick for functional parts, clamps and
+            enclosures that don't need nylon.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Everyday</span>
+          <h3>PLA</h3>
+          <p>Crisp detail and the lowest cost. Best for prototypes, fit checks, jigs and display parts that stay out of the heat.</p>
+        </article>
+      </div>
+      <p class="intro">Not sure which one? Pick "not sure" on the form and tell us what the part does. We'll recommend one with the quote.</p>
+    </section>
+
+    <section class="section" aria-labelledby="h-how">
+      <h2 id="h-how">Turnaround and delivery</h2>
+      <dl class="tiers">
+        <div><dt>Standard</dt><dd>Ready in 3 to 5 business days.</dd></div>
+        <div><dt>Priority</dt><dd>Ready in 2 business days.</dd></div>
+        <div><dt>Next-day</dt><dd>Ready the next business day. File approved and paid by 12 PM Pacific.</dd></div>
+        <div><dt>Same-day</dt><dd>Ready by 8 PM the same day. File approved and paid by 9 AM Pacific. Small parts only
+          (about 6 hours of print time or less), and only when the printer is free.</dd></div>
+      </dl>
+      <ul class="plain">
+        <li>Turnaround starts when you accept and pay the quote, not at first contact.</li>
+        <li>Times are until the part is ready for pickup or shipping. Shipping time is extra; local pickup in San Jose is fastest.</li>
+        <li>Next-day and Same-day depend on the printer being free, and are confirmed in the quote.</li>
+      </ul>
+      <div class="grid">
+        <article class="card">
+          <h3>Part size</h3>
+          <p>Up to about <strong>250 x 250 x 380 mm</strong> in one piece. Larger parts can be split.</p>
+          <p>This is one printer, run by hand, so we confirm timing with every quote.</p>
+        </article>
+        <article class="card">
+          <h3>Pickup or shipping</h3>
+          <p><strong>Local pickup in San Jose</strong>, or <strong>shipping anywhere in the US</strong>. Shipping cost is on the quote.</p>
+        </article>
+        <article class="card">
+          <h3>Pricing</h3>
+          <p>Every job is quoted from your file: material, size, quantity and speed. <strong>$35 minimum order.</strong></p>
+          <p>No payment is taken on this page. You approve the quote first, and the clock starts when it's paid.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-svc">
+      <h2 id="h-svc">What we do</h2>
+      <ul class="plain">
+        <li><strong>3D printing (FDM).</strong> Fused deposition modeling: parts built up layer by layer from melted filament. On a CoreXY printer running Klipper, with a 0.6 mm hardened tool-steel nozzle.</li>
+        <li><strong>CAD design.</strong> No file yet? We can draw the part from a sketch, a photo with dimensions, or a description.</li>
+        <li><strong>Reverse engineering.</strong> Bring or ship the broken or discontinued part and we'll measure and model a replacement.</li>
+        <li><strong>Prototyping advice.</strong> Wall thickness, print orientation, which material: we'll tell you what will and won't hold up before you pay for it.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="section" id="quote" aria-labelledby="h-quote" style="padding-top:40px">
+    <h2 id="h-quote">Get a quote</h2>
+    <p class="intro">Attach your model and tell us what it's for. We reply by email with a price and a timeline.</p>
+    <div class="quote quote-live">
+      <iframe src="https://tally.so/embed/q5Ay98?alignLeft=1&hideTitle=1" title="WAPOW Labs 3D printing quote request"
+              loading="lazy" class="quote-frame"></iframe>
+    </div>
+    <p class="fallback">Form not working? Email <a href="mailto:3dprints@wapowlabs.com">3dprints@wapowlabs.com</a> with your file attached.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="/">Home</a>
+      <a href="/parts.html">Parts list</a>
+      <a href="/3d-printing.html">3D printing</a>
+      <a href="https://www.thingiverse.com/manufacturers/WAPOWLabs">Thingiverse</a>
+      <a href="mailto:3dprints@wapowlabs.com">3dprints@wapowlabs.com</a>
+    </div>
+    © 2026 WAPOW Labs · San Jose, California
+  </div>
+</footer>
+
+</body>
+</html>
