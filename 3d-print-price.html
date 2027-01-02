@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant 3D Print Price | WAPOW Labs</title>
+<meta name="description" content="Upload your STL files, see a fixed 3D printing price in PLA, PETG or carbon-fiber nylon, and place your order. Printed in San Jose. Pickup or USPS shipping.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=B612:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#151918;--surface:#1f2322;--line:#3a3f3e;--ink:#fff;--muted:#b6b4ae;--mark:#ff5a3c;--display:"Archivo Narrow","Arial Narrow","Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 "B612","Segoe UI",system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(rgba(255,255,255,.05) 26%,transparent 28%);background-size:12px 12px}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 56px}
+.wordmark{width:130px;height:auto;display:block}
+.draft{border:2px dashed var(--mark);padding:10px 14px;margin-bottom:20px;font-size:14.5px;background:var(--ground)}
+h1{font:700 clamp(32px,5.5vw,52px)/1.05 var(--display);text-transform:uppercase;margin:26px 0 10px;text-wrap:balance}
+.lede{max-width:60ch;margin-bottom:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);background:var(--surface)}
+.cols>section{padding:22px}.cols>section+section{border-left:1px solid var(--line)}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.cols>section+section{border-left:0;border-top:1px solid var(--line)}}
+h2{font:700 22px/1.2 var(--display);margin-bottom:12px}
+.drop{display:block;border:1px dashed var(--muted);background:var(--ground);padding:22px 16px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--mark)}.drop b{display:block}.drop b,#dims,#osum{overflow-wrap:anywhere}.drop span,.small{color:var(--muted);font-size:14px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.mat:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+button,.btn{font:700 15px/1.2 var(--display);letter-spacing:.04em;color:var(--ink);background:none;border:2px solid var(--ink);padding:12px 18px;min-height:44px;cursor:pointer;display:inline-block;text-decoration:none}
+.btn{background:var(--mark);border-color:var(--mark);color:#151918;margin-top:16px}
+.link{border:0;padding:8px 0;text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:3px;letter-spacing:0;font:400 14px/1.4 inherit;font-family:inherit}
+canvas{display:block;width:100%;aspect-ratio:4/3;background:var(--ground);border:1px solid var(--line);margin-top:12px}
+.links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}.links .link{min-height:44px}
+#view{cursor:grab;touch-action:pan-y}#view.drag{cursor:grabbing}#view:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+label.f{display:block;font-size:14px;color:var(--muted)}
+select,input[type=number]{display:block;width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:0;padding:8px 10px;margin-top:4px}
+.mat{display:grid;grid-template-columns:20px 1fr auto;gap:4px 12px;align-items:center;padding:14px;border:1px solid var(--line);margin-top:-1px;cursor:pointer;background:var(--ground)}
+.mat:has(:checked){border-color:var(--mark);position:relative}
+.mat input{accent-color:var(--mark);width:18px;height:18px}.mat b{font:700 19px/1.2 var(--display)}
+.mat strong{font:700 22px/1.2 var(--display);white-space:nowrap}.mat .small{grid-column:2/-1}
+.msg{margin-top:12px;padding:10px 14px;border:1px solid var(--mark);font-size:15px}
+ul{padding-left:20px;margin-top:16px;color:var(--muted);font-size:15px}li{margin-top:4px}
+#list{list-style:none;padding:0;margin:8px 0 0;color:var(--ink);border:1px solid var(--line)}
+#list li{display:flex;align-items:stretch;margin:0;border-top:1px solid var(--line);background:var(--ground)}#list li:first-child{border-top:0}
+#list button{border:0;min-height:48px;font:400 15px/1.35 inherit;font-family:inherit;letter-spacing:0}
+#list .pick{flex:1;text-align:left;padding:8px 12px;display:flex;justify-content:space-between;gap:12px;align-items:center;overflow-wrap:anywhere}
+#list .pick span+span{white-space:nowrap}#list .pick small{display:block;color:var(--muted);font-size:13px}
+#list [aria-current=true]{box-shadow:inset 3px 0 0 var(--mark)}#list .rm{padding:8px 14px;color:var(--muted);text-decoration:underline;font-size:14px;flex:none}
+.ln{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-size:15px;overflow-wrap:anywhere}.ln span+span{white-space:nowrap}#lines{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+#osum{white-space:pre-line}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#done:focus{outline:none}button:disabled{opacity:.6;cursor:default}
+[hidden]{display:none!important}
+.order{border:1px solid var(--line);background:var(--surface);padding:22px;margin-top:16px}
+.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+input[type=text],input[type=email]{display:block;width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:0;padding:8px 10px;margin-top:4px}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.total strong{font:700 30px/1.1 var(--display)}
+.ok{display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px;cursor:pointer}.ok input{width:20px;height:20px;flex:none;accent-color:var(--mark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="https://wapowlabs.com/" aria-label="WAPOW Labs home" style="display:inline-block"><svg class="wordmark" viewBox="0 0 420 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WAPOW">
+    <g fill="#ffffff">
+      <rect x="10" y="10" width="10" height="10"/><rect x="70" y="10" width="10" height="10"/>
+      <rect x="10" y="20" width="10" height="10"/><rect x="70" y="20" width="10" height="10"/>
+      <rect x="10" y="30" width="10" height="10"/><rect x="70" y="30" width="10" height="10"/>
+      <rect x="10" y="40" width="10" height="10"/><rect x="40" y="40" width="10" height="10"/><rect x="70" y="40" width="10" height="10"/>
+      <rect x="10" y="50" width="10" height="10"/><rect x="40" y="50" width="10" height="10"/><rect x="70" y="50" width="10" height="10"/>
+      <rect x="10" y="60" width="10" height="10"/><rect x="30" y="60" width="10" height="10"/><rect x="50" y="60" width="10" height="10"/><rect x="70" y="60" width="10" height="10"/>
+      <rect x="20" y="70" width="10" height="10"/><rect x="60" y="70" width="10" height="10"/>
+      <rect x="120" y="10" width="20" height="10"/><rect x="110" y="20" width="40" height="10"/>
+      <rect x="100" y="30" width="10" height="10"/><rect x="150" y="30" width="10" height="10"/>
+      <rect x="100" y="40" width="10" height="10"/><rect x="150" y="40" width="10" height="10"/>
+      <rect x="100" y="50" width="60" height="10"/>
+      <rect x="100" y="60" width="10" height="10"/><rect x="150" y="60" width="10" height="10"/>
+      <rect x="100" y="70" width="10" height="10"/><rect x="150" y="70" width="10" height="10"/>
+      <rect x="180" y="10" width="50" height="10"/>
+      <rect x="180" y="20" width="10" height="10"/><rect x="230" y="20" width="10" height="10"/>
+      <rect x="180" y="30" width="10" height="10"/><rect x="230" y="30" width="10" height="10"/>
+      <rect x="180" y="40" width="50" height="10"/>
+      <rect x="180" y="50" width="10" height="10"/><rect x="180" y="60" width="10" height="10"/><rect x="180" y="70" width="10" height="10"/>
+      <rect x="270" y="10" width="40" height="10"/>
+      <rect x="260" y="20" width="10" height="10"/><rect x="310" y="20" width="10" height="10"/>
+      <rect x="260" y="30" width="10" height="10"/><rect x="310" y="30" width="10" height="10"/>
+      <rect x="260" y="40" width="10" height="10"/><rect x="310" y="40" width="10" height="10"/>
+      <rect x="260" y="50" width="10" height="10"/><rect x="310" y="50" width="10" height="10"/>
+      <rect x="260" y="60" width="10" height="10"/><rect x="310" y="60" width="10" height="10"/>
+      <rect x="270" y="70" width="40" height="10"/>
+      <rect x="340" y="10" width="10" height="10"/><rect x="400" y="10" width="10" height="10"/>
+      <rect x="340" y="20" width="10" height="10"/><rect x="400" y="20" width="10" height="10"/>
+      <rect x="340" y="30" width="10" height="10"/><rect x="400" y="30" width="10" height="10"/>
+      <rect x="340" y="40" width="10" height="10"/><rect x="370" y="40" width="10" height="10"/><rect x="400" y="40" width="10" height="10"/>
+      <rect x="340" y="50" width="10" height="10"/><rect x="370" y="50" width="10" height="10"/><rect x="400" y="50" width="10" height="10"/>
+      <rect x="340" y="60" width="10" height="10"/><rect x="360" y="60" width="10" height="10"/><rect x="380" y="60" width="10" height="10"/><rect x="400" y="60" width="10" height="10"/>
+      <rect x="350" y="70" width="10" height="10"/><rect x="390" y="70" width="10" height="10"/>
+    </g>
+    <!-- ™ (US serial 50131306, filed 9/27/2026 — ™ only; ® is illegal until
+         it registers). Same pixel language at 40% scale: 4-unit pixels,
+         top-aligned to the caps, hanging past the 420 edge so WAPOW stays
+         centered — hence overflow:visible on .wordmark. -->
+    <g fill="#ffffff">
+      <rect x="416" y="10" width="12" height="4"/><rect x="420" y="14" width="4" height="16"/>
+      <rect x="432" y="10" width="4" height="20"/><rect x="448" y="10" width="4" height="20"/>
+      <rect x="436" y="14" width="4" height="4"/><rect x="444" y="14" width="4" height="4"/>
+      <rect x="440" y="18" width="4" height="4"/>
+    </g>
+  </svg></a>
+<h1>Get a price. Order it now.</h1>
+<p class="lede">Choose your STL files, pick a material for each part and order at the price you see. Your files stay on your device until you order. Then they go to our private Google Drive so we can check and print them.</p>
+<div class="cols">
+<section aria-labelledby="h1a"><h2 id="h1a">Your parts</h2>
+<label class="drop" id="drop"><input type="file" id="stl-file" accept=".stl" multiple><b id="fname">Choose STL files</b><span id="fhint">or drop files here</span></label>
+<div class="links"><button type="button" class="link" id="sample">Try it with a sample bracket</button><button type="button" class="link" id="clear" hidden>Clear everything</button></div>
+<ul id="list" aria-label="Parts in this order" hidden></ul>
+<div class="msg" id="msg" role="alert" hidden></div>
+<div id="partbox" hidden>
+<canvas id="view" tabindex="0" role="img" aria-label="Preview of your part. Use the arrow keys to rotate it."></canvas>
+<div class="links"><span class="small">Drag to rotate</span><button type="button" class="link" id="reset">Reset view</button></div>
+<p class="small" id="dims" style="margin-top:8px"></p>
+<div class="row"><label class="f" for="units">File units<select id="units"><option value="1">Millimeters</option><option value="25.4">Inches</option></select></label>
+<label class="f" for="qty">Quantity<input type="number" id="qty" min="1" max="10" step="1" value="1" inputmode="numeric"></label></div>
+</div>
+</section>
+<section aria-labelledby="h1b"><h2 id="h1b">Material and price</h2>
+<p class="small" id="which" style="margin:-6px 0 12px;overflow-wrap:anywhere"></p>
+<div id="mats" role="radiogroup" aria-labelledby="h1b"></div>
+<p class="small" id="sum" style="margin-top:12px" aria-live="polite">Choose a file to see prices.</p>
+<div id="dbox" hidden><h2 style="margin-top:22px">Delivery</h2>
+<label class="f" for="zip">ZIP code for shipping<input type="text" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Leave empty for pickup"></label>
+<div id="ships" role="radiogroup" aria-label="Delivery" style="margin-top:12px"></div>
+<p class="small" id="snote" style="margin-top:8px" aria-live="polite"></p></div>
+<div id="lines" hidden></div>
+<p class="total" id="tline" hidden><span>Total</span><strong id="tot"></strong></p>
+<button type="button" class="btn" id="order" hidden>Order at this price</button>
+<a class="btn" id="go" href="https://wapowlabs.com/3d-printing#h-quote" target="_blank" rel="noopener" hidden>Ask for a quote</a>
+<ul><li>No payment now. We check your files first, then email you how to pay with Zelle.</li><li>If a part won't print, you don't pay for it.</li><li>Ready in 3–5 business days after payment. Need it sooner? <a href="https://wapowlabs.com/3d-printing#h-quote" target="_blank" rel="noopener" style="color:inherit">Ask for a quote</a>.</li><li>Parts are printed at normal strength, not solid.</li><li>Largest part: about 250 × 250 × 380 mm (9.8 × 9.8 × 15 in).</li></ul>
+</section>
+</div>
+<form id="of" class="order" hidden novalidate>
+<h2>Your order</h2>
+<div class="og">
+<label class="f" for="cname">Name<input type="text" id="cname" autocomplete="name"></label>
+<label class="f" for="cmail">Email<input type="email" id="cmail" autocomplete="email"></label>
+<label class="f" for="addr" id="addrbox" hidden>Street, city and state<input type="text" id="addr" autocomplete="street-address"></label>
+<label class="f" for="note">Color or notes (optional)<input type="text" id="note"></label>
+</div>
+<p class="total"><span id="osum"></span><strong id="ototal"></strong></p>
+<label class="ok"><input type="checkbox" id="agree"> <span>I want to place this order at this price.</span></label>
+<p class="small" style="margin-top:6px">You pay nothing today. We start printing after we check your files and you pay with Zelle.</p>
+<label class="hp" aria-hidden="true">Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+<button type="submit" class="btn" id="send">Place order</button>
+<p class="small" id="wait" role="status" style="margin-top:10px"></p>
+<p class="msg" id="omsg" role="alert" hidden></p>
+</form>
+<section id="done" class="order" tabindex="-1" hidden><h2>Thanks, we have your order</h2><p>Your order number is <strong id="onum"></strong>. Write it down or take a screenshot.</p><p style="margin-top:10px">We'll check your files and email you how to pay with Zelle. Nothing is due until then.</p><p style="margin-top:10px">Need to change something? Email <a href="mailto:3dprints@wapowlabs.com" style="color:inherit">3dprints@wapowlabs.com</a> with your order number.</p><button type="button" class="link" id="again">Start a new order</button></section>
+</div>
+<script>
+{
+/* Reads an STL in the browser and estimates print weight and time. Fitted to real slices (see fit.js). */
+const K = {
+  shell: {pla:.133, petg:.125, pacf:.178}, fill:.2, rho:{pla:1.24, petg:1.27, pacf:1.06},
+  sup:.55, rate:{pla:37, petg:25, pacf:15.2}, perMm:0, t0:.1, bridge:1, steep:.8
+};
+const BED = {x:255, y:255, z:380};
+
+function parseSTL(buf){
+  const dv = new DataView(buf), n = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0;
+  if (n && buf.byteLength >= 84 + 50*n && buf.byteLength <= 84 + 50*n + 1024){
+    const v = new Float32Array(n*9);
+    for (let i=0, o=84; i<n; i++, o+=50) for (let j=0; j<9; j++) v[i*9+j] = dv.getFloat32(o+12+j*4, true);
+    return v;
+  }
+  const txt = new TextDecoder("latin1").decode(buf);
+  if (!/^\s*solid/i.test(txt)) return null;
+  const out = [], re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g; let m;
+  while ((m = re.exec(txt))) out.push(+m[1], +m[2], +m[3]);
+  return out.length && out.length % 9 === 0 ? Float32Array.from(out) : null;
+}
+
+function measure(v, scale){
+  const n = v.length/9, lo=[1/0,1/0,1/0], hi=[-1/0,-1/0,-1/0]; let V=0, A=0;
+  for (let i=0; i<v.length; i++){ const x=v[i]*scale; if(!isFinite(x)) return null; const k=i%3; if(x<lo[k])lo[k]=x; if(x>hi[k])hi[k]=x; }
+  for (let i=0; i<n; i++){
+    const q=[]; for (let j=0;j<9;j++) q[j]=v[i*9+j]*scale-lo[j%3];
+    const ux=q[3]-q[0],uy=q[4]-q[1],uz=q[5]-q[2],wx=q[6]-q[0],wy=q[7]-q[1],wz=q[8]-q[2];
+    const nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx;
+    A+=Math.hypot(nx,ny,nz)/2; V+=(q[0]*nx+q[1]*ny+q[2]*nz)/6;
+  }
+  return {n, size:hi.map((h,k)=>h-lo[k]), lo, vol:Math.abs(V)/1000, area:A/100};
+}
+
+/* share of edges that don't pair up: 0 on a clean closed model */
+function openEdges(v){
+  const n=v.length/9; if (n>400000) return null;
+  const ids=new Map(), E=new Map(); let bad=0;
+  const id=(o)=>{const k=Math.round(v[o]*1e3)+","+Math.round(v[o+1]*1e3)+","+Math.round(v[o+2]*1e3); let r=ids.get(k); if(r===undefined){r=ids.size; ids.set(k,r);} return r;};
+  for (let i=0;i<n;i++){ const a=[id(i*9),id(i*9+3),id(i*9+6)]; if(a[0]===a[1]||a[1]===a[2]||a[0]===a[2]) continue;
+    for (let j=0;j<3;j++){ const p=a[j],q=a[(j+1)%3], key=p<q?p*4194304+q:q*4194304+p; E.set(key,(E.get(key)||0)+(p<q?1:-1)); } }
+  for (const c of E.values()) if (c) bad++;
+  return E.size ? bad/E.size : 1;
+}
+
+/* Support needed with each of the six faces down, from columns on a grid. */
+const DIRS=[[0,1,2,1],[0,1,2,-1],[1,2,0,1],[1,2,0,-1],[2,0,1,1],[2,0,1,-1]];
+function orient(v, scale, m){
+  const res=[];
+  for (const [ax,ay,az,s] of DIRS){
+    const W=m.size[ax], D=m.size[ay], H=m.size[az], g=Math.max(1, Math.max(W,D)/110), nx=Math.ceil(W/g), ny=Math.ceil(D/g);
+    const col=new Array(nx*ny);
+    for (let i=0;i<v.length;i+=9){
+      const p=[]; for(let j=0;j<3;j++){ const c=i+j*3, z=v[c+az]*scale-m.lo[az]; p.push(v[c+ax]*scale-m.lo[ax], v[c+ay]*scale-m.lo[ay], s>0?z:H-z); }
+      const ux=p[3]-p[0],uy=p[4]-p[1],uz=p[5]-p[2],wx=p[6]-p[0],wy=p[7]-p[1],wz=p[8]-p[2];
+      let cx=uy*wz-uz*wy, cy=uz*wx-ux*wz, cz=ux*wy-uy*wx; const L=Math.hypot(cx,cy,cz); if(!L||Math.abs(cz)<1e-9) continue;
+      const down=(s>0?cz:-cz)/L;                       /* mirrored when flipped */
+      const x0=Math.max(0,Math.ceil(Math.min(p[0],p[3],p[6])/g-.5)), x1=Math.min(nx-1,Math.floor(Math.max(p[0],p[3],p[6])/g-.5));
+      const y0=Math.max(0,Math.ceil(Math.min(p[1],p[4],p[7])/g-.5)), y1=Math.min(ny-1,Math.floor(Math.max(p[1],p[4],p[7])/g-.5));
+      for (let yi=y0; yi<=y1; yi++) for (let xi=x0; xi<=x1; xi++){
+        const X=(xi+.5)*g-p[0], Y=(yi+.5)*g-p[1], a=(X*wy-Y*wx)/cz, b=(ux*Y-uy*X)/cz;
+        if (a<0||b<0||a+b>1) continue;
+        (col[yi*nx+xi]||(col[yi*nx+xi]=[])).push([p[2]+a*uz+b*wz, down]);
+      }
+    }
+    /* gap height under each overhanging cell; narrow gaps are bridged, not supported */
+    const gap=new Float32Array(nx*ny);
+    for (let k=0;k<col.length;k++){ const c=col[k]; if(!c) continue; c.sort((a,b)=>a[0]-b[0]); let top=0;
+      for (const [z,d] of c){ if (d>0) top=z; else if (d<-K.steep && z-top>1) gap[k]+=z-top; } }
+    const run=(k,st,lim)=>{let n=1; for(let i=1;i<lim&&gap[k+i*st]>0;i++)n++; return n;};
+    const keep=new Uint8Array(nx*ny), need=Math.max(1,Math.ceil(K.bridge/g));
+    for (let y=0;y<ny;y++) for (let x=0;x<nx;){ const k=y*nx+x; if(!gap[k]){x++;continue;} const r=run(k,1,nx-x); if(r>=need) for(let i=0;i<r;i++) keep[k+i]|=1; x+=r; }
+    for (let x=0;x<nx;x++) for (let y=0;y<ny;){ const k=y*nx+x; if(!gap[k]){y++;continue;} const r=run(k,nx,ny-y); if(r>=need) for(let i=0;i<r;i++) keep[k+i*nx]|=2; y+=r; }
+    let S=0, F=0; for (let k=0;k<gap.length;k++) if (keep[k]===3){ S+=gap[k]*g*g; F+=g*g; }
+    res.push({sup:S/1000, face:F/100, h:H, fits:Math.max(W,D)<=BED.x&&Math.min(W,D)<=BED.y&&H<=BED.z});
+  }
+  const ok=res.filter(r=>r.fits); if(!ok.length) return null;
+  ok.sort((a,b)=>(a.sup*.5+a.h*.02)-(b.sup*.5+b.h*.02));
+  return ok[0];
+}
+
+function printJob(m, o, mat){
+  const shell=m.vol*(1-Math.exp(-m.area*K.shell[mat]/m.vol)), part=(shell+K.fill*(m.vol-shell))*K.rho[mat], sup=o.sup*K.sup*K.rho[mat];
+  return {part, sup, g:part+sup, h:(part+sup)/K.rate[mat]+o.h*K.perMm};
+}
+
+/* USPS commercial prices effective Oct 4 2026 (Notice 123): first row under 1 lb, then 1-20 lb; columns are zones 1-9. Zones from San Jose 951. */
+const GA=[[7.33, 7.34, 7.7, 7.86, 8.24, 8.41, 8.62, 8.95, 8.95], [8.01, 8.08, 8.4, 8.55, 9.29, 10.18, 10.53, 11.22, 11.22], [8.39, 8.48, 8.66, 8.91, 10.5, 12.13, 12.55, 13.42, 13.42], [9.04, 9.06, 9.54, 10.07, 12.12, 14.14, 14.91, 16.3, 16.3], [9.93, 9.99, 10.35, 11.3, 13.89, 16.21, 17.24, 19.06, 19.06], [10.35, 10.41, 10.79, 11.67, 14.53, 16.94, 18.17, 20.24, 20.24], [10.52, 10.59, 11.01, 12.2, 15.33, 17.94, 19.36, 21.73, 21.73], [10.61, 10.67, 11.27, 12.55, 15.95, 18.7, 20.28, 22.88, 22.88], [10.75, 10.92, 12.14, 13.08, 16.54, 19.39, 21.13, 23.95, 23.95], [11.66, 11.9, 13.04, 14.3, 17.16, 20.18, 22.06, 25.14, 25.14], [12.56, 12.91, 13.83, 15.09, 17.81, 20.99, 23.02, 26.39, 26.39], [13.8, 13.99, 15.05, 16.23, 19.87, 23.03, 25.43, 29.12, 29.12], [14.54, 14.9, 15.68, 16.94, 20.61, 23.95, 26.53, 30.48, 30.48], [15.2, 15.53, 16.3, 17.58, 21.37, 24.91, 27.62, 31.86, 31.86], [15.78, 16.12, 16.86, 18.18, 22.13, 25.89, 28.74, 33.28, 33.28], [16.28, 16.58, 17.36, 18.72, 22.9, 26.88, 29.86, 34.66, 34.66], [16.69, 16.96, 17.78, 18.99, 23.64, 27.84, 30.97, 36.04, 36.04], [17.02, 17.34, 18.2, 19.46, 24.26, 28.6, 31.86, 37.17, 37.17], [17.26, 17.51, 18.66, 19.99, 24.91, 29.45, 32.84, 38.39, 38.39], [17.43, 17.87, 18.86, 20.41, 25.54, 30.27, 33.82, 39.59, 39.59], [17.51, 18.11, 19.08, 20.71, 26.68, 32.07, 36.42, 42.14, 42.14]];
+const PM=[[9.44, 9.72, 10.11, 10.8, 13.82, 15.32, 15.93, 16.07, 33.33], [9.44, 9.72, 10.11, 10.8, 13.82, 15.32, 15.93, 16.07, 33.33], [9.5, 9.79, 10.18, 11.19, 14.02, 16.19, 17.16, 17.22, 35.79], [9.85, 10.11, 11.15, 13.08, 17.41, 19.71, 21.36, 21.42, 44.76], [11.62, 11.87, 13.17, 15.61, 21.63, 26.26, 28.51, 28.57, 58.98], [12.04, 12.21, 13.67, 16.37, 23.27, 28.1, 30.85, 30.93, 64.02], [12.42, 12.49, 14.09, 17.11, 24.82, 29.91, 33.1, 33.65, 69.83], [12.84, 13.03, 14.61, 18.11, 26.64, 32.03, 35.74, 36.72, 76.38], [13.13, 13.25, 15.56, 18.62, 27.66, 33.25, 37.35, 38.9, 81.03], [14.15, 14.28, 16.49, 19.43, 28.59, 34.38, 38.85, 41.0, 85.5], [15.15, 15.28, 17.31, 20.27, 29.53, 35.49, 40.32, 43.03, 89.85], [16.48, 16.61, 18.57, 21.48, 33.3, 39.25, 44.63, 47.9, 97.86], [17.33, 17.44, 19.26, 22.3, 34.47, 40.61, 46.39, 50.1, 102.54], [18.08, 18.2, 19.98, 23.15, 35.84, 42.15, 48.3, 52.39, 107.43], [18.79, 18.92, 20.7, 24.01, 37.36, 43.87, 50.44, 54.85, 112.68], [19.44, 19.57, 21.42, 24.96, 39.1, 45.84, 52.82, 57.45, 118.24], [20.06, 20.18, 22.15, 25.73, 41.08, 48.04, 55.46, 60.25, 124.22], [20.61, 20.74, 22.98, 26.87, 43.21, 50.35, 58.25, 63.07, 130.23], [21.14, 21.26, 23.98, 28.22, 45.74, 53.11, 61.53, 66.27, 137.07], [21.41, 21.53, 24.24, 28.8, 46.88, 54.43, 63.21, 68.32, 141.43], [21.61, 21.74, 24.59, 29.34, 48.66, 56.87, 66.68, 71.91, 149.1]];
+const ZONES=[[5,89,8],[90,99,0],[100,212,8],[214,268,8],[270,342,8],[344,344,8],[346,347,8],[349,352,8],[354,374,8],[375,375,7],[376,379,8],[380,381,7],[382,385,8],[386,387,7],[388,388,8],[389,389,7],[390,390,8],[391,391,7],[392,418,8],[420,427,8],[430,498,8],[499,510,7],[511,511,6],[512,516,7],[520,528,7],[530,530,8],[531,531,7],[532,532,8],[534,534,8],[535,535,7],[537,540,7],[541,543,8],[544,551,7],[553,567,7],[570,577,6],[580,580,6],[581,582,7],[583,588,6],[590,591,5],[592,593,6],[594,594,5],[595,595,6],[596,599,5],[600,600,8],[601,601,7],[602,604,8],[605,605,7],[606,609,8],[610,617,7],[618,619,8],[620,620,7],[622,623,7],[624,624,8],[625,631,7],[633,641,7],[644,658,7],[660,662,7],[664,665,6],[666,667,7],[668,672,6],[673,673,7],[674,681,6],[683,693,6],[700,701,8],[703,704,8],[705,707,7],[708,708,8],[710,714,7],[716,729,7],[730,731,6],[733,733,7],[734,739,6],[740,741,7],[743,745,7],[746,746,6],[747,759,7],[760,760,6],[761,761,7],[762,764,6],[765,767,7],[768,769,6],[770,770,7],[772,789,7],[790,798,6],[799,806,5],[807,808,6],[809,816,5],[820,832,5],[833,833,4],[834,835,5],[836,837,4],[838,838,5],[840,840,5],[841,844,4],[845,845,5],[846,847,4],[850,852,5],[853,853,4],[855,857,5],[859,859,5],[860,860,4],[863,864,4],[865,865,5],[870,871,5],[873,880,5],[881,882,6],[883,885,5],[889,891,4],[893,894,4],[895,895,3],[897,897,3],[898,898,4],[900,902,3],[903,903,4],[904,904,3],[905,908,4],[910,916,3],[917,928,4],[930,935,3],[936,939,2],[940,941,1],[942,942,2],[943,947,1],[948,949,2],[950,951,1],[952,954,2],[955,955,3],[956,959,2],[960,961,3],[962,966,0],[967,967,8],[968,968,8],[969,969,0],[970,979,4],[980,985,5],[986,986,4],[988,994,5],[995,997,8],[998,998,7],[999,999,6]]; /* zone 0 = military or Pacific address, priced by hand */
+function zoneOf(zip){const p=+zip.slice(0,3);const z=ZONES.find(r=>p>=r[0]&&p<=r[1]);return z?z[2]:null;}
+/* Box: parts stacked on their thinnest side, 15 mm of padding all round, whole inches. Packed weight checked against a real 134 g parcel. */
+function packBox(size,q){const s=[...size].sort((a,b)=>b-a);let L=s[0],W=s[1],H=s[2],n=q;
+  /* lay parts side by side while the stack is taller than the box is wide */
+  let cols=1;while(Math.ceil(n/cols)*(H+5)>W*cols&&cols<n)cols++;
+  const d=[L+30,(W+5)*cols+25,Math.ceil(n/cols)*(H+5)+25].map(x=>Math.ceil(x/25.4-.05)).sort((a,b)=>b-a);
+  return [Math.max(d[0],6),Math.max(d[1],4),Math.max(d[2],1)];}
+/* Different parts share one box: base from the biggest part, height from total volume with room to spare. */
+function packMany(list){ if(list.length===1) return packBox(list[0].size,list[0].q);
+  const S=list.map(i=>({s:[...i.size].sort((a,b)=>b-a),q:i.q})); let L=Math.max(...S.map(i=>i.s[0]+5)), W=Math.max(...S.map(i=>i.s[1]+5)); const h=Math.max(...S.map(i=>i.s[2]+5));
+  const V=S.reduce((a,i)=>a+i.q*(i.s[0]+5)*(i.s[1]+5)*(i.s[2]+5),0)*1.3; let H=Math.max(h,V/(L*W));
+  while(H>W&&H>h){W*=1.15;if(W>L)L=W;H=Math.max(h,V/(L*W));}
+  const d=[L+25,W+25,H+25].map(x=>Math.ceil(x/25.4-.05)).sort((a,b)=>b-a); return [Math.max(d[0],6),Math.max(d[1],4),Math.max(d[2],1)];}
+function packedGrams(part,b){return part+40+2*(b[0]*b[1]+b[0]*b[2]+b[1]*b[2])*6.4516*.05;}
+function postage(zip,list,grams,when){
+  const z=zoneOf(zip); if(z===null) return {err:"zip"}; if(!z) return {err:"hand"};
+  const b=packMany(list), cu=b[0]*b[1]*b[2], g=packedGrams(grams,b), oz=g/28.3495; let lb=oz/16;
+  if(cu>1728) lb=Math.max(lb,cu/166);
+  if(lb>20||b[0]+2*(b[1]+b[2])>108) return {err:"hand"};
+  const row=oz<15.9&&cu<=1728?0:Math.ceil(lb), jan=when>=new Date(2027,0,17);
+  const fee=(a,c,d)=>(b[0]>30?c:b[0]>22?a:0)+(cu>3456?d:0);
+  /* From Jan 17 2027 USPS raises base prices about 5.9% and its fuel surcharge from 8% to 11%: 10% added until the new table is loaded. */
+  const up=x=>Math.ceil(x-.001), k=jan?1.1:1;
+  return {ga:up(GA[row][z-1]*k+(jan?fee(5.25,12,24):fee(4.5,10,21))),pm:up(PM[row][z-1]*k+(jan?fee(5.25,24,40):fee(4.5,21,35))),box:b,oz,zone:z};
+}
+
+const MATS=[{id:"pla",n:"PLA",d:"Display pieces, prototypes and indoor parts",kg:20,hr:5},{id:"petg",n:"PETG",d:"Tougher everyday parts that see some heat",kg:22,hr:3},{id:"pacf",n:"Carbon-fiber nylon",d:"Stiff, strong parts for hotter or harder use",kg:80,hr:5}];
+const ENDPOINT="https://script.google.com/macros/s/AKfycbxVdohun5aiBHvVsE5LE5ZyctSSnu_Ek7Aw2epKR02cCZFcoSCu-WN-huamchgrnGc/exec", MAXSEND=25;
+const MIN=35, CLEAN=10/60*50, SUPCLEAN=5/60*50, WASTE=1.15, MAXMB=25, MAXPARTS=10, MAXQ=10, MAXAUTO=150, PAD=1.10;
+const $=i=>document.getElementById(i);
+let items=[], cur=null, nextId=1, how="pickup", rates=null, live=null, queue=Promise.resolve(), gen=0;
+/* the selected part, as the preview uses it */
+let raw=null, part=null, yaw=.6, pitch=.5;
+$("mats").innerHTML=MATS.map(m=>`<label class="mat"><input type="radio" name="mat" id="mat-${m.id}" value="${m.id}" ${m.id==="petg"?"checked":""}><b>${m.n}</b><strong id="p-${m.id}">–</strong><span class="small">${m.d}</span></label>`).join("");
+const matOf=i=>MATS.find(m=>m.id===i.mat), short=i=>i.name.replace(/\.stl$/i,""), job=(i,m)=>printJob(i.part.m,i.part.o,m);
+const share=i=>{const j=job(i,i.mat);return j.sup/j.part;};
+/* Price for all copies of one part: calculator rates, 5 extra cleanup minutes each when supports are more than a tenth of the part, plus 10% because estimates can run low. */
+function price(i,m){const j=job(i,m.id),q=i.qty;return Math.ceil(((j.g*q/1000)*m.kg*WASTE*2+(j.h*q+K.t0)*WASTE*m.hr+CLEAN*q+(j.sup/j.part>.1?SUPCLEAN*q:0))*PAD);}
+const okQty=i=>Number.isInteger(i.qty)&&i.qty>=1&&i.qty<=MAXQ;
+/* why a part has no instant price, or "" */
+function block(i){ if(i.err) return i.err; if(i.hand) return i.hand;
+  if(!(Number.isInteger(i.qty)&&i.qty>=1)) return "Enter a quantity of 1 or more.";
+  if(i.qty>MAXQ) return `We price orders of more than ${MAXQ} copies by hand.`; return ""; }
+function say(t){$("msg").hidden=!t;$("msg").textContent=t||"";}
+
+function check(i){
+  i.part=null;i.err=i.hand=i.warn="";const m=i.raw&&measure(i.raw,i.units);
+  if(!m||!(m.vol>.001)||Math.min(...m.size)<=0){i.err="We couldn't read a solid part in this file. Remove it, or ask for a quote and we'll take a look.";return;}
+  const o=orient(i.raw,i.units,m), mm=m.size.map(x=>Math.round(x)).join(" × "); i.part={m,o};
+  if(!o){i.hand=`This part is too big for our printer. It measures ${mm} mm, and the most we can print in one piece is about 250 × 250 × 380 mm (9.8 × 9.8 × 15 in). ${i.units===1?"We may be able to print it in sections: ask for a quote.":"If that size looks wrong, change the file units to millimeters."}`;return;}
+  if(i.open===undefined)i.open=openEdges(i.raw);
+  if(i.open===null)i.hand="This file is very detailed, so we'll price it by hand.";
+  else if(i.open>.01)i.hand="This file has gaps in its surface, so we'll check it before giving you a price.";
+  else if(o.h>BED.x)i.hand="This part is long: it only fits our printer standing up or tilted. We'll check it by hand before giving you a price.";
+  else if(share(i)>.9)i.hand="This part needs a lot of support material to print, so we'll check it by hand before giving you a price.";
+  else if(Math.max(...m.size)<6)i.warn="This part is very small. If the size looks wrong, try changing the file units to inches.";
+}
+function show(i){ /* selects a part and fills the left side */
+  cur=i;raw=i&&i.raw;part=i&&i.part;$("partbox").hidden=!i||!i.part;
+  if(i){$("units").value=String(i.units);$("qty").value=i.qty||"";$("mat-"+i.mat).checked=true;yaw=i.yaw;pitch=i.pitch;
+    if(i.part){draw();const f=x=>x.toFixed(x<10?1:0),n=x=>(x/25.4).toFixed(2);$("dims").textContent=`${i.name}: ${i.part.m.size.map(f).join(" × ")} mm (${i.part.m.size.map(n).join(" × ")} in)`;}}
+  update();
+}
+function update(){
+  const many=items.length>1, i=cur, bad=i?block(i):"";
+  $("fname").textContent=items.length?"Add another part":"Choose STL files";$("clear").hidden=!items.length;
+  say(i?(i.err||i.hand||(bad?"":i.warn)):"");
+  for(const m of MATS)$("p-"+m.id).textContent=i&&!bad?"$"+price(i,m):"–";
+  $("which").textContent=many&&i?`For ${i.name}`:"";
+  $("sum").textContent=!items.length?"Choose a file to see prices.":bad?(i.err||i.hand?"No instant price for this part.":bad):"";
+  const L=$("list");L.hidden=!items.length;L.textContent="";
+  for(const x of items){const li=document.createElement("li"),b=document.createElement("button"),a=document.createElement("span"),s=document.createElement("small"),c=document.createElement("span"),rm=document.createElement("button");
+    const k=block(x);a.textContent=short(x);s.textContent=`${x.qty||0} × ${matOf(x).n}`;a.append(s);c.textContent=k?(x.err||x.hand?"By quote":"Check quantity"):"$"+price(x,matOf(x));
+    b.type=rm.type="button";b.className="pick";b.append(a,c);b.onclick=()=>show(x);if(x===i)b.setAttribute("aria-current","true");
+    rm.className="rm";rm.textContent="Remove";rm.setAttribute("aria-label","Remove "+x.name);rm.onclick=()=>drop(x);li.append(b,rm);L.append(li);}
+  const stuck=items.filter(block), sub=items.length&&!stuck.length?items.reduce((a,x)=>a+price(x,matOf(x)),0):0;
+  live=null;let quote=false;
+  if(stuck.length){quote=stuck.some(x=>x.err||x.hand||x.qty>MAXQ);
+    if(many&&quote)$("sum").textContent=`${stuck.length===1?short(stuck[0])+" needs":stuck.length+" parts need"} a quote. Remove ${stuck.length===1?"it":"them"} to order the rest now, or ask us to quote everything.`;}
+  else if(sub>MAXAUTO){quote=true;$("sum").textContent=`These parts come to more than $${MAXAUTO}. We check bigger orders like this by hand.`;}
+  else if(sub)live={sub,p:Math.max(MIN,sub)};
+  $("order").hidden=!live;$("go").hidden=!quote;$("dbox").hidden=!live;$("tline").hidden=!live;$("lines").hidden=!live;
+  if(live)delivery();else{$("of").hidden=true;rates=null;}
+  total();
+}
+/* delivery choices for everything in the order, in one box */
+function delivery(){
+  const zip=$("zip").value.trim(), o=[["pickup","Pick up in San Jose","Free"]]; rates=null; let note="";
+  if(/^\d{5}$/.test(zip)){
+    const s=postage(zip,items.map(i=>({size:i.part.m.size,q:i.qty})),items.reduce((a,i)=>a+job(i,i.mat).part*i.qty,0),new Date());
+    if(s.err==="zip") note="We don't recognize that ZIP code. Check it and try again.";
+    else if(s.err) note="We price shipping for this order by hand. You can still order for pickup, or ask for a quote.";
+    else {rates=s;o.push(["ga","USPS Ground Advantage","$"+s.ga],["pm","USPS Priority Mail","$"+s.pm]);note=`Priority Mail is usually faster. Based on one ${s.box.join(" × ")} in box, about ${s.oz<16?Math.ceil(s.oz)+" oz":(s.oz/16).toFixed(1)+" lb"} packed.`;}
+  } else if(zip) note="Enter a 5-digit ZIP code.";
+  if(!o.some(x=>x[0]===how)) how="pickup";
+  $("ships").innerHTML=o.map(x=>`<label class="mat"><input type="radio" name="how" id="how-${x[0]}" value="${x[0]}" ${x[0]===how?"checked":""}><b>${x[1]}</b><strong>${x[2]}</strong></label>`).join("");
+  $("snote").textContent=note;
+}
+function total(){$("omsg").hidden=true;$("agree").checked=false;if(!live)return;
+  const s=how!=="pickup",c=s?rates[how]:0,sum="$"+(live.p+c),D=$("lines"),way=how==="ga"?"USPS Ground Advantage":"USPS Priority Mail";
+  D.textContent="";const line=(a,b)=>{const d=document.createElement("div"),x=document.createElement("span"),y=document.createElement("span");d.className="ln";x.textContent=a;y.textContent=b;d.append(x,y);D.append(d);};
+  for(const i of items)line(`${i.qty} × ${short(i)}, ${matOf(i).n}`,"$"+price(i,matOf(i)));
+  if(live.sub<MIN)line(`Added to reach our $${MIN} minimum order`,"$"+(MIN-live.sub));
+  line(s?way:"Pickup",s?"$"+c:"Free");
+  if(live.sub<MIN)$("sum").textContent=`Our minimum order is $${MIN}, so you can add up to $${MIN-live.sub} more in parts without raising the total before shipping.`;
+  $("addrbox").hidden=!s;$("tot").textContent=sum;$("ototal").textContent=sum;
+  $("osum").textContent=items.map(i=>`${i.qty} × ${short(i)} in ${matOf(i).n}`).join("\n")+"\n"+(s?way+" to "+$("zip").value.trim():"Pickup in San Jose");
+}
+function add(name,v,err,file){const i={id:nextId++,name,file,raw:v,units:1,qty:1,mat:cur?cur.mat:document.querySelector("[name=mat]:checked").value,yaw:.6,pitch:.5,err:"",hand:"",warn:""};
+  if(err)i.err=err;else check(i);items.push(i);show(i);}
+function drop(x){const k=items.indexOf(x);items.splice(k,1);show(x===cur?items[Math.min(k,items.length-1)]||null:cur);$("stl-file").focus({preventScroll:true});}
+function load(files){const g=gen;for(const f of files)queue=queue.then(()=>one(f,g));}
+async function one(file,g){
+  if(g!==gen)return;
+  if(items.length>=MAXPARTS){say(`You can add up to ${MAXPARTS} different parts. For more, ask for a quote.`);return;}
+  if(!/\.stl$/i.test(file.name)) return add(file.name,null,"Instant prices need an STL file. For STEP, 3MF or other files, ask for a quote.");
+  if(file.size>MAXMB*1048576) return add(file.name,null,"This file is too large to price instantly. Ask for a quote and share a link to it.");
+  $("sum").textContent="Measuring your part…";
+  let v=null;try{const b=await file.arrayBuffer();await new Promise(r=>setTimeout(r,30));v=parseSTL(b);}catch(e){}
+  if(g!==gen)return;
+  add(file.name,v&&v.length?v:null,v&&v.length?"":"We couldn't read this STL. Try exporting it again, or ask for a quote.",file);
+}
+/* shaded preview with a depth buffer */
+function draw(){
+  const fast=$("view").classList.contains("drag")&&raw.length>9e5, c=$("view"), w=c.width=fast?320:640, h=c.height=fast?240:480, g=c.getContext("2d"), im=g.createImageData(w,h), zb=new Float32Array(w*h).fill(-1e9);
+  const s=cur.units, {lo,size}=part.m, mid=size.map(x=>x/2), ca=Math.cos(yaw), sa=Math.sin(yaw), cb=Math.cos(pitch), sb=Math.sin(pitch), k=Math.min(w,h)*.86/Math.hypot(...size);
+  const P=i=>{const x=raw[i]*s-lo[0]-mid[0],y=raw[i+1]*s-lo[1]-mid[1],z=raw[i+2]*s-lo[2]-mid[2],X=x*ca-y*sa,Y=x*sa+y*ca;return [w/2+X*k,h/2-(z*cb+Y*sb)*k,(z*sb-Y*cb)*k];};
+  for(let i=0;i<raw.length;i+=9){
+    const a=P(i),b=P(i+3),d=P(i+6),ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-a[0],vy=d[1]-a[1],vz=d[2]-a[2],nz=ux*vy-uy*vx;
+    if(Math.abs(nz)<1e-9) continue; const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,L=Math.hypot(nx,ny,nz),t=nz<0?-1:1,sh=.3+.7*Math.max(0,(t*nx*-.35+t*ny*-.6+t*nz*.72)/L);
+    const x0=Math.max(0,Math.ceil(Math.min(a[0],b[0],d[0]))),x1=Math.min(w-1,Math.floor(Math.max(a[0],b[0],d[0]))),y0=Math.max(0,Math.ceil(Math.min(a[1],b[1],d[1]))),y1=Math.min(h-1,Math.floor(Math.max(a[1],b[1],d[1])));
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const p=((x-a[0])*vy-(y-a[1])*vx)/nz,q=(ux*(y-a[1])-uy*(x-a[0]))/nz;if(p<-.001||q<-.001||p+q>1.001)continue;
+      const z=a[2]+p*uz+q*vz,o=y*w+x;if(z<=zb[o])continue;zb[o]=z;im.data[o*4]=255*sh;im.data[o*4+1]=250*sh;im.data[o*4+2]=242*sh;im.data[o*4+3]=255;}
+  }
+  g.putImageData(im,0,0);
+}
+function sample(){ /* L bracket, 40 x 60 x 50 mm, 5 mm thick */
+  const o=[[0,0],[60,0],[60,5],[5,5],[5,50],[0,50]],T=[[0,1,2],[0,2,3],[0,3,4],[0,4,5]],v=[],p=(i,x)=>[x,o[i][0],o[i][1]];
+  for(const [a,b,c] of T) v.push(...p(a,40),...p(b,40),...p(c,40),...p(a,0),...p(c,0),...p(b,0));
+  o.forEach((_,i)=>{const j=(i+1)%6;v.push(...p(i,0),...p(j,0),...p(j,40),...p(i,0),...p(j,40),...p(i,40));});
+if(items.length>=MAXPARTS)return;add("Sample bracket",Float32Array.from(v),"");
+}
+$("stl-file").addEventListener("change",e=>{load([...e.target.files]);e.target.value="";});
+$("sample").addEventListener("click",sample);
+/* clears every part; keeps the ZIP code and contact details */
+$("clear").addEventListener("click",()=>{gen++;items=[];how="pickup";show(null);$("stl-file").focus({preventScroll:true});});
+let queued=false,last=null;
+const spin=(dx,dy)=>{yaw+=dx;pitch=Math.max(-1.57,Math.min(1.57,pitch+dy));if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;if(part){cur.yaw=yaw;cur.pitch=pitch;draw();}});}};
+const V=$("view");
+V.addEventListener("pointerdown",e=>{if(e.button)return;last=[e.clientX,e.clientY];V.classList.add("drag");V.setPointerCapture(e.pointerId);});
+V.addEventListener("pointermove",e=>{if(!last)return;spin((e.clientX-last[0])*.01,(e.clientY-last[1])*.01);last=[e.clientX,e.clientY];});
+for(const n of["pointerup","pointercancel"])V.addEventListener(n,()=>{if(!last)return;last=null;V.classList.remove("drag");spin(0,0);});
+V.addEventListener("keydown",e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(d){e.preventDefault();spin(...d);}});
+$("reset").addEventListener("click",()=>{yaw=.6;pitch=.5;spin(0,0);});
+$("units").addEventListener("change",()=>{if(!cur)return;cur.units=+$("units").value;check(cur);show(cur);});
+$("qty").addEventListener("input",()=>{if(!cur)return;cur.qty=+$("qty").value;update();});
+$("mats").addEventListener("change",e=>{if(!cur)return;cur.mat=e.target.value;if(cur.raw)check(cur);update();});
+$("order").addEventListener("click",()=>{$("of").hidden=false;$("of").scrollIntoView({block:"start"});$("cname").focus({preventScroll:true});});
+$("ships").addEventListener("change",e=>{how=e.target.value;total();});
+$("zip").addEventListener("input",()=>{if(!live)return;const had=rates;delivery();if(rates&&!had){how="ga";delivery();}total();});
+/* the original file, or an STL made from the sample */
+function stlBlob(i){ if(i.file) return i.file; const n=i.raw.length/9,b=new ArrayBuffer(84+n*50),d=new DataView(b);d.setUint32(80,n,true);
+  for(let k=0;k<n;k++)for(let j=0;j<9;j++)d.setFloat32(84+k*50+12+j*4,i.raw[k*9+j],true); return new Blob([b]); }
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(",")+1));r.onerror=()=>no(r.error);r.readAsDataURL(f);});
+let orderId=null, orderKey="";
+const problem=()=>!$("cname").value.trim()?"Enter your name.":!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test($("cmail").value.trim())?"Enter a valid email address.":how!=="pickup"&&!$("addr").value.trim()?"Enter a shipping address.":!$("agree").checked?"Tick the box to confirm your order.":"";
+async function send(){
+  const files=items.map(stlBlob), mb=files.reduce((a,f)=>a+f.size,0)/1048576;
+  if(mb>MAXSEND) return `These files are ${mb.toFixed(0)} MB together, and the most we can take here is ${MAXSEND} MB. Remove a part, or ask for a quote and share a link.`;
+  const s=how!=="pickup",ship=s?rates[how]:0;
+  const order={name:$("cname").value.trim(),email:$("cmail").value.trim(),how,zip:s?$("zip").value.trim():"",address:s?$("addr").value.trim():"",note:$("note").value.trim(),website:$("website").value,agreed:true,
+    box:s?`${rates.box.join(" x ")} in box, about ${Math.ceil(rates.oz)} oz`:"",shipping:ship,total:live.p+ship,
+    items:items.map(i=>{const j=job(i,i.mat);return {file:i.name,mat:i.mat,qty:i.qty,units:i.units===1?"mm":"in",size:i.part.m.size.map(x=>x.toFixed(1)).join(" x ")+" mm",price:price(i,matOf(i)),est:`est. ${j.g.toFixed(0)} g and ${j.h.toFixed(1)} h each, ${j.sup.toFixed(0)} g of it supports`};})};
+  const key=JSON.stringify(order)+items.map(i=>i.id); if(key!==orderKey){orderKey=key;orderId=crypto.randomUUID?crypto.randomUUID():"o-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);}
+  order.id=orderId; const data=await Promise.all(files.map(b64)); order.items.forEach((x,k)=>x.data=data[k]);
+  let res; try{ const q=await fetch(ENDPOINT,{method:"POST",body:JSON.stringify(order)}); res=await q.json(); }
+  catch(e){ return "We couldn't confirm that your order went through. Check your connection and press Place order again. It won't be ordered twice."; }
+  if(!res.ok) return res.error+" You can also email your files to 3dprints@wapowlabs.com.";
+  orderKey="";gen++;items=[];how="pickup";$("note").value="";show(null);$("onum").textContent=res.order;$("done").hidden=false;$("done").scrollIntoView({block:"center"});$("done").focus({preventScroll:true});return "";
+}
+let sending=false;
+$("of").addEventListener("submit",async e=>{e.preventDefault();if(sending||!live)return;const o=$("omsg"),B=$("send"),p=problem(),tell=m=>{o.hidden=!m;o.textContent=m;};
+  if(p) return tell(p);
+  if(!/^http|^\/[a-z]/.test(ENDPOINT)) return tell("Draft only: no order was sent. Customers would see an order number and: We'll check your files and email you how to pay with Zelle. Nothing is due until then.");
+  sending=true;B.disabled=true;B.textContent="Sending your files…";$("wait").textContent="Large files can take about a minute. Keep this page open.";document.querySelector(".cols").inert=true;tell("");
+  let m;try{m=await send();}catch(x){m="We couldn't read one of your files. Remove it, add it again and retry.";}
+  sending=false;B.disabled=false;B.textContent="Place order";$("wait").textContent="";document.querySelector(".cols").inert=false;tell(m);});
+$("again").addEventListener("click",()=>{$("done").hidden=true;$("stl-file").focus();});
+const D=$("drop");
+for(const t of["dragover","dragenter"])D.addEventListener(t,e=>{e.preventDefault();D.classList.add("over");});
+for(const t of["dragleave","drop"])D.addEventListener(t,e=>{e.preventDefault();D.classList.remove("over");});
+D.addEventListener("drop",e=>load([...e.dataTransfer.files]));
+}
+</script>
+</body>
+</html>
